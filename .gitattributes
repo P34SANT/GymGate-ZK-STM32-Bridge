@@ -1,0 +1,33 @@
+# Let Git choose sensible defaults for text files.
+* text=auto
+
+# Source and project files use LF in the repository.
+*.go text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.s text eol=lf
+*.ld text eol=lf
+*.cmake text eol=lf
+*.ioc text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+
+# Windows scripts keep CRLF for native command-line tools.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.vbs text eol=crlf
+
+# Binary artifacts and capture/database files.
+*.exe binary
+*.elf binary
+*.bin binary
+*.hex binary
+*.db binary
+*.ssp binary
+*.pcap binary
+*.pcapng binary

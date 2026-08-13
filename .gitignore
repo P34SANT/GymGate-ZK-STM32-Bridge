@@ -1,0 +1,47 @@
+# Go build output and local runtime data
+/gymgate.exe
+/gymgate-win7.exe
+/gymgate-test-web.exe
+/gym.db
+/gymgate.log
+/gymgate.log.old
+
+# Go tooling and temporary files
+bin/
+tmp/
+.tmp_*
+*.test
+*.prof
+coverage.out
+
+# Captures generated locally; keep repository test captures explicitly with git
+*.pcap
+*.pcapng
+
+# STM32/CMake generated output
+STM32_GYMGATE/**/build/
+STM32_GYMGATE/**/cmake-build-*/
+STM32_GYMGATE/**/.ninja_deps
+STM32_GYMGATE/**/.ninja_log
+STM32_GYMGATE/**/*.elf
+STM32_GYMGATE/**/*.bin
+STM32_GYMGATE/**/*.hex
+STM32_GYMGATE/**/*.map
+STM32_GYMGATE/**/*.su
+STM32_GYMGATE/**/*.obj
+STM32_GYMGATE/**/*.o
+
+# IDE and editor files
+.claude/
+.idea/
+.vscode/
+*.iml
+*.user
+*.suo
+*.swp
+*.swo
+
+# Operating-system files
+Thumbs.db
+desktop.ini
+.DS_Store
