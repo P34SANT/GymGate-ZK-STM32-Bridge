@@ -4,28 +4,46 @@
 
 #include "gate.h"
 
+#include "usart.h"
 
+#define GATE_CONTACT_MS 500
 
 mode_t gate_mode = AUTO;
 
-void gate_init() {}
-
 void gate_close() {
-    HAL_GPIO_TogglePin( LED_GPIO_Port, LED_Pin );
-    HAL_Delay(200);
-    HAL_GPIO_TogglePin( LED_GPIO_Port, LED_Pin );
-    HAL_Delay(200);
-    HAL_GPIO_TogglePin( LED_GPIO_Port, LED_Pin );
-    HAL_Delay(200);
-    HAL_GPIO_TogglePin( LED_GPIO_Port, LED_Pin );
-    HAL_Delay(200);
+        if (gate_mode == MANUAL) {
+        return;
+    }
+
+
+    HAL_GPIO_WritePin(Gate_close_GPIO_Port, Gate_close_Pin, GPIO_PIN_RESET);
+    HAL_Delay(GATE_CONTACT_MS);
+    HAL_GPIO_WritePin(Gate_close_GPIO_Port, Gate_close_Pin, GPIO_PIN_SET);
+
+
 }
 
+
+
 void gate_open() {
-    HAL_GPIO_TogglePin( LED_GPIO_Port, LED_Pin );
-    HAL_Delay(200);
-    HAL_GPIO_TogglePin( LED_GPIO_Port, LED_Pin );
-    HAL_Delay(200);
+    if (gate_mode == MANUAL) {
+        return;
+    }
+
+    HAL_GPIO_WritePin(Gate_open_GPIO_Port, Gate_open_Pin, GPIO_PIN_RESET);
+    HAL_Delay(GATE_CONTACT_MS);
+    HAL_GPIO_WritePin(Gate_open_GPIO_Port, Gate_open_Pin, GPIO_PIN_SET);
+
+
+}
+
+void gate_both() {
+    HAL_GPIO_WritePin(Gate_open_GPIO_Port, Gate_open_Pin, GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(Gate_close_GPIO_Port, Gate_close_Pin, GPIO_PIN_RESET);
+    HAL_Delay(GATE_CONTACT_MS);
+    HAL_GPIO_WritePin(Gate_open_GPIO_Port, Gate_open_Pin, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(Gate_close_GPIO_Port, Gate_close_Pin, GPIO_PIN_SET);
+
 }
 
 

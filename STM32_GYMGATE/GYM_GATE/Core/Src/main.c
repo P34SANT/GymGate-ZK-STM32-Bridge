@@ -20,7 +20,6 @@
 #include "main.h"
 #include "dma.h"
 #include "usart.h"
-#include "usb_device.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -35,6 +34,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
+#define DEBOUNCE_MS  30
 
 /* USER CODE END PD */
 
@@ -46,13 +46,18 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+uint32_t last_press = 0;
+
+volatile uint8_t f_btn_both = 0;
+volatile uint8_t f_btn_open = 0;
+volatile uint8_t f_btn_close = 0;
 
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 /* USER CODE BEGIN PFP */
-
+void btn_loop() ;
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -91,7 +96,6 @@ int main(void)
   MX_GPIO_Init();
   MX_DMA_Init();
   MX_USART1_UART_Init();
-  MX_USB_DEVICE_Init();
   /* USER CODE BEGIN 2 */
 
   /* USER CODE END 2 */
@@ -101,6 +105,7 @@ int main(void)
   while (1)
   {
     uart_loop ();
+    btn_loop();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -116,7 +121,6 @@ void SystemClock_Config(void)
 {
   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
-  RCC_PeriphCLKInitTypeDef PeriphClkInit = {0};
 
   /** Initializes the RCC Oscillators according to the specified parameters
   * in the RCC_OscInitTypeDef structure.
@@ -146,15 +150,52 @@ void SystemClock_Config(void)
   {
     Error_Handler();
   }
-  PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_USB;
-  PeriphClkInit.UsbClockSelection = RCC_USBCLKSOURCE_PLL;
-  if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInit) != HAL_OK)
-  {
-    Error_Handler();
-  }
 }
 
 /* USER CODE BEGIN 4 */
+
+
+void btn_loop() {
+  if (f_btn_both == 1) {
+    f_btn_both = 0;
+    gate_both();
+  }
+  if (f_btn_open == 1) {
+    f_btn_open = 0;
+    gate_open();
+  }
+  if (f_btn_close == 1) {
+    f_btn_close = 0;
+    gate_close();
+  }
+}
+
+
+
+
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
+  const uint32_t now = HAL_GetTick();
+
+  if(now - last_press >= DEBOUNCE_MS){
+    last_press = now;
+
+    if(GPIO_Pin == BTN_BOTH_Pin){
+      f_btn_both = 1;
+
+    }
+    if(GPIO_Pin == BTN_CLOSE_Pin){
+      f_btn_close = 1;
+
+
+    }
+    if(GPIO_Pin == BTN_OPEN_Pin){
+      f_btn_open = 1;
+
+
+
+    }
+  }
+}
 
 /* USER CODE END 4 */
 

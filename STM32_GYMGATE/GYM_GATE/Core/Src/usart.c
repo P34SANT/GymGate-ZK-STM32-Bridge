@@ -173,7 +173,7 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart,
   if(huart->Instance == USART1)
   {
     DMA_RX_Buffer.f_ready_to_transfer = 1;
-    HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+    //HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
   }
 }
 

@@ -18,6 +18,8 @@ void gate_close() ;
 
 void gate_open() ;
 
+void gate_both() ;
+
 void gate_change_direction();
 
 void gate_change_mode(mode_t new_mode) ;

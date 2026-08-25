@@ -59,18 +59,19 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define LED_Pin GPIO_PIN_13
 #define LED_GPIO_Port GPIOC
-#define ENTER_Pin GPIO_PIN_1
-#define ENTER_GPIO_Port GPIOA
-#define EXIT_Pin GPIO_PIN_2
-#define EXIT_GPIO_Port GPIOA
-#define BTN_EXIT_Pin GPIO_PIN_3
-#define BTN_EXIT_GPIO_Port GPIOA
-#define BTN_ENTER_Pin GPIO_PIN_4
-#define BTN_ENTER_GPIO_Port GPIOA
-#define BTN_MODE_Pin GPIO_PIN_5
-#define BTN_MODE_GPIO_Port GPIOA
-#define BTN_DIRECTION_Pin GPIO_PIN_6
-#define BTN_DIRECTION_GPIO_Port GPIOA
+#define BTN_OPEN_Pin GPIO_PIN_7
+#define BTN_OPEN_GPIO_Port GPIOA
+#define BTN_OPEN_EXTI_IRQn EXTI9_5_IRQn
+#define BTN_BOTH_Pin GPIO_PIN_0
+#define BTN_BOTH_GPIO_Port GPIOB
+#define BTN_BOTH_EXTI_IRQn EXTI0_IRQn
+#define BTN_CLOSE_Pin GPIO_PIN_10
+#define BTN_CLOSE_GPIO_Port GPIOB
+#define BTN_CLOSE_EXTI_IRQn EXTI15_10_IRQn
+#define Gate_close_Pin GPIO_PIN_15
+#define Gate_close_GPIO_Port GPIOA
+#define Gate_open_Pin GPIO_PIN_9
+#define Gate_open_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
